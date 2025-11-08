@@ -1,0 +1,28 @@
+
+{% extends 'base.html' %}
+{% block content %}
+<div class="card" style="max-width:720px;margin:0 auto">
+  <h2>{{ d.name }} <span class="badge">{{ d.blood_group }}{{ d.rh }}</span></h2>
+  <div style="display:flex;gap:18px;margin-top:12px">
+    <div style="flex:1">
+      <p><strong>Phone:</strong> {{ d.phone }}</p>
+      <p><strong>City:</strong> {{ d.city }}</p>
+      <p><strong>Age:</strong> {{ d.age }}</p>
+    </div>
+    <div style="flex:1">
+      <p><strong>Last donation:</strong> {{ d.last_donation_days }} days</p>
+    </div>
+  </div>
+
+  <div style="display:flex;gap:8px;margin-top:12px">
+    <a class="btn" href="tel:{{ d.phone }}">Call</a>
+
+    {% if session.get('user') and session.get('user').get('role') == 'admin' %}
+      <form method="post" action="{{ url_for('donor_delete', donor_id=d.id) }}" onsubmit="return confirm('Delete this donor?');" style="display:inline">
+        <button type="submit" class="btn ghost" style="background:#fff1f1;color:#c62828;border:1px solid rgba(198,40,40,0.12)">Delete</button>
+      </form>
+    {% endif %}
+  </div>
+
+</div>
+{% endblock %}

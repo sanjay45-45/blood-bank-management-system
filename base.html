@@ -1,0 +1,29 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Blood Bank — Light Theme</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+<header>
+  <div class="brand"><img src="{{ url_for('static', filename='images/logo-compact.svg') }}" alt="logo"><div style="margin-left:10px"><div style="font-weight:800;color:#c62828">Blood Bank</div><div style="font-size:12px;color:var(--muted)">Emergency donor matchmaking</div></div></div>
+  <nav>
+    <a href="{{ url_for('index') }}">Home</a>
+    <a href="{{ url_for('donor_list') }}">Donors</a>
+    <a href="{{ url_for('patient_request') }}">Request</a>
+    {% if session.get('user') %}<a href="{{ url_for('logout') }}">Logout</a>{% else %}<a href="{{ url_for('login') }}">Login</a><a href="{{ url_for('register') }}">Register</a>{% endif %}
+  </nav>
+</header>
+<main class="container">
+  {% with msgs = get_flashed_messages(with_categories=true) %}{% if msgs %}<div style="margin-bottom:12px">{% for cat,m in msgs %}<div class="card">{{ m }}</div>{% endfor %}</div>{% endif %}{% endwith %}
+  {% block content %}{% endblock %}
+</main>
+<footer class="footer">© {{ year }} Blood Bank — Light Theme</footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="{{ url_for('static', filename='js/leaflet-init.js') }}"></script>
+</body>
+</html>

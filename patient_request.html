@@ -1,0 +1,30 @@
+
+{% extends 'base.html' %}
+{% block content %}
+<div class="card" style="max-width:820px;margin:0 auto">
+  <h2>Request Blood</h2>
+  <form method="post" class="form">
+    <input class="input" name="name" placeholder="Requester name" required>
+    <input class="input" name="phone" placeholder="Phone number" required>
+    <div style="display:flex;gap:8px">
+      <select class="input" name="blood_group"><option>A</option><option>B</option><option>O</option><option>AB</option></select>
+      <select class="input" name="rh"><option>+</option><option>-</option></select>
+    </div>
+    <input class="input" name="units_needed" type="number" value="1" min="1">
+    <input class="input" name="city" placeholder="City">
+    <div style="margin-top:8px">Click map to pick pickup location (optional)</div>
+    <div id="map-req" class="leaflet-container" style="margin-top:8px"></div>
+    <div style="display:flex;gap:8px;margin-top:8px">
+      <input class="input" id="req-lat" name="latitude" placeholder="Latitude (optional)">
+      <input class="input" id="req-lon" name="longitude" placeholder="Longitude (optional)">
+    </div>
+    <button class="btn" type="submit">Find Donors</button>
+  </form>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  initMap('map-req', 'req-lat', 'req-lon', null, null);
+});
+</script>
+{% endblock %}

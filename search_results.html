@@ -1,0 +1,24 @@
+
+{% extends 'base.html' %}
+{% block content %}
+<h2>Matches</h2>
+{% if matches %}
+<div class="grid">
+  {% for m in matches %}
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div><strong>{{ m.name }}</strong><div style="color:var(--muted)">{{ m.city }}</div></div>
+      <div class="badge">{{ m.blood_group }}{{ m.rh }}</div>
+    </div>
+    <p style="margin-top:8px;color:var(--muted)">{% if m.distance_km %}Distance: {{ '%.1f'|format(m.distance_km) }} km{% else %}Distance: N/A{% endif %}</p>
+    <div style="display:flex;gap:8px;margin-top:10px">
+      <a class="btn" href="{{ url_for('donor_profile', donor_id=m.id) }}">View</a>
+      <a class="btn ghost" href="tel:{{ m.phone }}">Call</a>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<div class="card">No matches found.</div>
+{% endif %}
+{% endblock %}

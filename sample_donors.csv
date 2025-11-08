@@ -1,0 +1,6 @@
+name,email,phone,blood_group,rh,age,last_donation_days,latitude,longitude,city
+Alice,alice@example.com,9990011111,A,+,25,30,12.9716,77.5946,Bengaluru
+Bob,bob@example.com,9990022222,B,+,30,45,13.0827,80.2707,Chennai
+Charlie,charlie@example.com,9990033333,O,-,35,60,, ,Mysore
+David,david@example.com,9990044444,AB,+,28,20,19.0760,72.8777,Mumbai
+Eva,eva@example.com,9990055555,A,-,22,10,28.7041,77.1025,Delhi

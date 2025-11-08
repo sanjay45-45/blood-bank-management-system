@@ -1,0 +1,15 @@
+
+{% extends 'base.html' %}
+{% block content %}
+<div class="card" style="max-width:520px;margin:0 auto">
+  <h2>Login</h2>
+  <form method="post" class="form">
+    <input class="input" name="username" placeholder="Username" required>
+    <input class="input" type="password" name="password" placeholder="Password" required>
+    <div style="display:flex;gap:8px">
+      <button class="btn" type="submit">Login</button>
+      <a class="btn ghost" href="{{ url_for('register') }}">Register</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

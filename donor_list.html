@@ -1,0 +1,19 @@
+
+{% extends 'base.html' %}
+{% block content %}
+<h2>Donors</h2>
+<div class="grid">
+  {% for d in donors %}
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div><img src="{{ url_for('static', filename='images/donor-card.svg') }}" style="width:56px;height:40px;margin-right:8px;float:left"><strong>{{ d.name }}</strong><div style="color:var(--muted)">{{ d.city }}</div></div>
+      <div class="badge">{{ d.blood_group }}{{ d.rh }}</div>
+    </div>
+    <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center">
+      <div style="color:var(--muted)">Last donated: {{ d.last_donation_days }} days</div>
+      <a class="btn" href="{{ url_for('donor_profile', donor_id=d.id) }}">View</a>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}
